@@ -21,10 +21,10 @@ void putPixel(uint32_t x, uint32_t y, uint32_t color) {
     
 }
 
-void drawLine() {
+void drawLine(uint32_t x1, uint32_t x2, uint32_t y1, uint32_t y2) {
     
-    uint32_t dx;
-    uint32_t dy;
+    uint32_t dx = x2 - x1;
+    uint32_t dy = y2 - y1;
     uint32_t decision = 2 * dy - dx;
 }
 
