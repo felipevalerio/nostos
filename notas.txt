@@ -8,7 +8,7 @@ terceiro objetivo -> criar um framebuffer = fazendo
 	Conseguir modificar um pixel usando coordenadas \((x,y)\). = fazendo
 	Preencher uma pequena região de pixels.
 
-quarto objetivo -> desenhar uma linha = 
+quarto objetivo -> desenhar uma linha = ok
 quinto objetivo -> desenhar um triângulo = 
 sexto objetivo -> definir uma convenção de coordenadas e cores = 
 sétimo objetivo -> implementar um rasterizador de triângulos = 

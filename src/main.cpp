@@ -21,11 +21,24 @@ void putPixel(uint32_t x, uint32_t y, uint32_t color) {
     
 }
 
-void drawLine(uint32_t x1, uint32_t x2, uint32_t y1, uint32_t y2) {
+void drawLine(int32_t x1, int32_t x2, int32_t y1, int32_t y2) {
     
-    uint32_t dx = x2 - x1;
-    uint32_t dy = y2 - y1;
-    uint32_t decision = 2 * dy - dx;
+    int32_t y = y1;
+    int32_t dx = x2 - x1;
+    int32_t dy = y2 - y1;
+    int32_t decision = 2 * dy - dx;
+
+    for (int32_t x = x1; x <= x2; x++) {
+
+        putPixel(x, y, 0x0000FF00);
+        if(decision >= 0) {
+            y++;
+            decision += 2 * (dy - dx);
+        } else {
+            decision += 2 * dy;
+
+        }
+    }
 }
 
 
@@ -40,8 +53,8 @@ int main() {
 
     window = SDL_CreateWindow(
         "Nostos",
-        WIDTH * 4,
-        HEIGHT * 4,
+        WIDTH * 2,
+        HEIGHT * 2,
         SDL_WINDOW_RESIZABLE
     );
 
@@ -65,12 +78,13 @@ int main() {
             }
         }
 
-        for (size_t y = 0; y < 10; y++) {
-            for (size_t x = 0; x < 10; x++) {
-                uint32_t index = y * WIDTH + x;
-                framebuffer[index] = 0x0000FF00;
-            }
-        }
+        drawLine(2, 100, 2, 60);
+        // for (size_t y = 0; y < 10; y++) {
+        //     for (size_t x = 0; x < 10; x++) {
+        //         uint32_t index = y * WIDTH + x;
+        //         framebuffer[index] = 0x0000FF00;
+        //     }
+        // }
         
 
         // copia o conteúdo do framebuffer para o texture
